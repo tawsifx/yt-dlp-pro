@@ -437,8 +437,15 @@ mod tests {
 
     #[test]
     fn sanitize_path_forced() {
-        assert_eq!(sanitize_path("/a/b/../c/./d", true), "/a/c/d");
-        assert_eq!(sanitize_path("foo/bar./baz*", true), "foo/bar#/baz#");
+        let s = std::path::MAIN_SEPARATOR;
+        assert_eq!(
+            sanitize_path("/a/b/../c/./d", true),
+            format!("{s}a{s}c{s}d")
+        );
+        assert_eq!(
+            sanitize_path("foo/bar./baz*", true),
+            format!("foo{s}bar#{s}baz#")
+        );
         assert_eq!(sanitize_path("", true), ".");
     }
 
