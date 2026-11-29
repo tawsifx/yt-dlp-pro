@@ -185,14 +185,14 @@ mod tests {
             "Supported TV Providers:\n{}\n",
             render_table(&["mso", "mso name"], MSO_INFO)
         );
-        let expected = include_str!("../../app-cases/ap-list-mso.stdout");
+        let expected = include_str!("../../app-cases/ap-list-mso.stdout").replace("\r\n", "\n");
         assert_eq!(rendered, expected);
     }
 
     #[test]
     fn help_matches_recorded() {
         let rendered = format_help();
-        let expected = include_str!("../../app-cases/help.stdout");
+        let expected = include_str!("../../app-cases/help.stdout").replace("\r\n", "\n");
         assert_eq!(rendered, expected);
     }
 
