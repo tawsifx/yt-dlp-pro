@@ -945,3 +945,18 @@ fn quickjs_ng_ejs_preprocessed_roundtrip_and_interrupt_timeout() {
     assert!(started.elapsed() < std::time::Duration::from_secs(2));
     assert!(!err.to_string().is_empty());
 }
+
+#[test]
+fn auto_deno_fallback_defaults_when_no_js_runtimes_specified() {
+    let default_dir = JsChallengeDirector::default();
+    assert!(default_dir.auto_deno_fallback);
+    assert!(default_dir.external.is_empty());
+
+    let empty_specs = JsChallengeDirector::from_runtime_specs(&[]);
+    assert!(empty_specs.auto_deno_fallback);
+    assert!(empty_specs.external.is_empty());
+
+    let explicit = JsChallengeDirector::from_runtime_specs(&["node".to_string()]);
+    assert!(!explicit.auto_deno_fallback);
+    assert_eq!(explicit.external.len(), 1);
+}

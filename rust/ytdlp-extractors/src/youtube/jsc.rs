@@ -738,6 +738,9 @@ pub struct JsChallengeDirector {
     pub embedded: EmbeddedJsRuntime,
     pub external: Vec<ExternalJsRuntime>,
     pub ejs_bundle: Option<(String, String)>,
+    /// Automatically fall back to `deno` on `PATH` if embedded QuickJS-NG fails and no
+    /// explicit `--js-runtimes` were configured.
+    pub auto_deno_fallback: bool,
 }
 
 impl Default for JsChallengeDirector {
@@ -749,6 +752,7 @@ impl Default for JsChallengeDirector {
                 VENDORED_EJS_LIB_MIN_JS.to_owned(),
                 VENDORED_EJS_CORE_MIN_JS.to_owned(),
             )),
+            auto_deno_fallback: true,
         }
     }
 }
@@ -784,6 +788,7 @@ impl JsChallengeDirector {
                 .default_preference()
                 .cmp(&a.kind.default_preference())
         });
+        let auto_deno_fallback = external.is_empty();
         Self {
             embedded: EmbeddedJsRuntime::new(),
             external,
@@ -791,6 +796,7 @@ impl JsChallengeDirector {
                 VENDORED_EJS_LIB_MIN_JS.to_owned(),
                 VENDORED_EJS_CORE_MIN_JS.to_owned(),
             )),
+            auto_deno_fallback,
         }
     }
 
@@ -835,6 +841,23 @@ impl JsChallengeDirector {
                     {
                         return Ok(res);
                     }
+                }
+            }
+
+            if self.auto_deno_fallback {
+                let deno = ExternalJsRuntime::new(JsRuntimeKind::Deno);
+                let save_preprocessed = matches!(player, PlayerSource::Raw(_));
+                if let Ok(res) = deno.solve_with_source(
+                    lib_js,
+                    core_js,
+                    None,
+                    None,
+                    player,
+                    save_preprocessed,
+                    requests,
+                ) && all_requests_solved(&res.responses)
+                {
+                    return Ok(res);
                 }
             }
         }

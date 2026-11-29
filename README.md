@@ -20,7 +20,7 @@
 **`yt-dlp-pro`** is a native Rust audio and video downloader for YouTube and 1,600+ media sites. It compiles to a single standalone binary with **zero Python, Deno, Node.js, or OpenSSL runtime dependencies**, while delivering `yt-dlp`-compatible CLI flags and a multi-connection parallel downloader with an anti-throttle watchdog.
 
 > [!TIP]
-> **No Python or JS runtime install needed:** YouTube signature/n-challenge solving runs inside an embedded QuickJS-NG engine (`rquickjs` + vendored `yt-dlp-ejs`), and TLS uses pure-Rust `rustls`.
+> **No Python or JS runtime install needed:** YouTube signature/n-challenge solving runs inside an embedded QuickJS-NG engine (`rquickjs` + vendored `yt-dlp-ejs`), with automatic fallback to **Deno** (if installed on `PATH`) for unusually complex scripts, and TLS uses pure-Rust `rustls`.
 
 ---
 
