@@ -1,0 +1,25 @@
+[package]
+name = "ytdlp-ext-bases"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+rust-version = "1.97"
+publish = false
+description = "Shared base extractors for yt-dlp-pro (Brightcove, ThePlatform, Kaltura, JWPlatform, MTV, Turner, Streaks, AMP, Anvato, Zype)"
+
+[dependencies]
+base64 = "0.22"
+indexmap = { version = "2", features = ["serde"] }
+quick-xml = "0.42"
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+url = "2"
+ytdlp-extractors = { path = "../ytdlp-extractors" }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[lints.rust]
+unused_lifetimes = "warn"
+trivial_numeric_casts = "warn"

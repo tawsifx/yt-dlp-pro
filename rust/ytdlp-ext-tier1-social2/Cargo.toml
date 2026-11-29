@@ -1,0 +1,23 @@
+[package]
+name = "ytdlp-ext-tier1-social2"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+rust-version = "1.97"
+publish = false
+description = "Tier 1 social/creator/enterprise video extractors (Patreon, Newgrounds, Bluesky, Tumblr, Pinterest, Imgur, LinkedIn, Loom, Vidyard) for yt-dlp-pro"
+
+[dependencies]
+indexmap = { version = "2", features = ["serde"] }
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+url = "2"
+ytdlp-extractors = { path = "../ytdlp-extractors" }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[lints.rust]
+unused_lifetimes = "warn"
+trivial_numeric_casts = "warn"

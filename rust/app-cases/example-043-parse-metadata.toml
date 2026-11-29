@@ -1,0 +1,4 @@
+bin.name = "yt-dlp-rs"
+args = ["--parse-metadata", "description:(?s)(?P<meta_comment>.+)", "--embed-metadata"]
+status.code = 2
+fs.sandbox = true

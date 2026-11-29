@@ -1,0 +1,4 @@
+bin.name = "yt-dlp-rs"
+args = ["-f", "(bv*[vcodec~='^((he|a)vc|h26[45])']+ba) / (bv*+ba/b)"]
+status.code = 2
+fs.sandbox = true

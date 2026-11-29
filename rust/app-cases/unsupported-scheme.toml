@@ -1,0 +1,4 @@
+bin.name = "yt-dlp-rs"
+args = ["--no-config", "--simulate", "unsupportedscheme://example/video"]
+status.code = 1
+fs.sandbox = true

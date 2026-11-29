@@ -1,0 +1,4 @@
+bin.name = "yt-dlp-rs"
+args = ["-f", "bv*[height<=480]+ba/b[height<=480] / wv*+ba/w"]
+status.code = 2
+fs.sandbox = true

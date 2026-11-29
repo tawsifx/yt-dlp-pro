@@ -1,0 +1,23 @@
+[package]
+name = "ytdlp-ext-tier1-video"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+rust-version = "1.97"
+publish = false
+description = "Wave 5 Tier-1 non-adult video platform extractors (Niconico, VK, Odnoklassniki, Rutube, PeerTube, Nebula, Dropout, Floatplane, Streamable, Wistia) for yt-dlp-pro"
+
+[dependencies]
+indexmap = { version = "2", features = ["serde"] }
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+url = "2"
+ytdlp-extractors = { path = "../ytdlp-extractors" }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[lints.rust]
+unused_lifetimes = "warn"
+trivial_numeric_casts = "warn"

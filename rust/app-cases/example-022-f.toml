@@ -1,0 +1,4 @@
+bin.name = "yt-dlp-rs"
+args = ["-f", "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4] / bv*+ba/b"]
+status.code = 2
+fs.sandbox = true

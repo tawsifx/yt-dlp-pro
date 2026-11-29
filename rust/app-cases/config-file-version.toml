@@ -1,0 +1,5 @@
+bin.name = "yt-dlp-rs"
+args = ["--config-locations", "yt-dlp.conf"]
+status.code = 0
+fs.sandbox = true
+fs.base = "config-file-version.in"

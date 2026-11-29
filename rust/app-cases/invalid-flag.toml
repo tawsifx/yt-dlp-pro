@@ -1,0 +1,4 @@
+bin.name = "yt-dlp-rs"
+args = ["--no-such-flag"]
+status.code = 2
+fs.sandbox = true

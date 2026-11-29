@@ -1,0 +1,22 @@
+[package]
+name = "ytdlp-ext-catalog"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+rust-version = "1.97"
+publish = false
+description = "Catalog of 1,348 non-adult site extractors generated from yt-dlp catalog specs"
+
+[dependencies]
+fancy-regex = "0.20"
+serde_json = { version = "1", features = ["preserve_order"] }
+url = "2"
+ytdlp-ext-bases = { path = "../ytdlp-ext-bases" }
+ytdlp-extractors = { path = "../ytdlp-extractors" }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[lints.rust]
+unused_lifetimes = "warn"
+trivial_numeric_casts = "warn"

@@ -1,0 +1,1 @@
+ERROR: Unable to handle request: Unsupported url scheme: "unsupportedscheme" (requests, urllib)

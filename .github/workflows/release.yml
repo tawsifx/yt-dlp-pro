@@ -1,0 +1,105 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            asset: yt-dlp-pro-${{ github.ref_name }}-x86_64-unknown-linux-gnu
+            ext: tar.gz
+            bin: yt-dlp-pro
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            asset: yt-dlp-pro-${{ github.ref_name }}-aarch64-apple-darwin
+            ext: tar.gz
+            bin: yt-dlp-pro
+          - os: macos-latest
+            target: x86_64-apple-darwin
+            asset: yt-dlp-pro-${{ github.ref_name }}-x86_64-apple-darwin
+            ext: tar.gz
+            bin: yt-dlp-pro
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            asset: yt-dlp-pro-${{ github.ref_name }}-x86_64-pc-windows-msvc
+            ext: zip
+            bin: yt-dlp-pro.exe
+
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build release binary
+        run: cargo build --release --locked -p yt-dlp-pro --target ${{ matrix.target }}
+
+      - name: Package archive (Unix)
+        if: matrix.ext == 'tar.gz'
+        run: |
+          mkdir -p staging/${{ matrix.asset }}
+          cp target/${{ matrix.target }}/release/${{ matrix.bin }} staging/${{ matrix.asset }}/
+          cp README.md LICENSE staging/${{ matrix.asset }}/
+          tar -C staging -czf ${{ matrix.asset }}.tar.gz ${{ matrix.asset }}
+          if command -v sha256sum >/dev/null 2>&1; then
+            sha256sum ${{ matrix.asset }}.tar.gz > ${{ matrix.asset }}.tar.gz.sha256
+          else
+            shasum -a 256 ${{ matrix.asset }}.tar.gz > ${{ matrix.asset }}.tar.gz.sha256
+          fi
+
+      - name: Package archive (Windows)
+        if: matrix.ext == 'zip'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path staging/${{ matrix.asset }} | Out-Null
+          Copy-Item target/${{ matrix.target }}/release/${{ matrix.bin }} staging/${{ matrix.asset }}/
+          Copy-Item README.md, LICENSE staging/${{ matrix.asset }}/
+          Compress-Archive -Path staging/${{ matrix.asset }} -DestinationPath ${{ matrix.asset }}.zip
+          (Get-FileHash ${{ matrix.asset }}.zip -Algorithm SHA256).Hash.ToLower() + "  ${{ matrix.asset }}.zip" | Out-File -Encoding ascii ${{ matrix.asset }}.zip.sha256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: |
+            ${{ matrix.asset }}.${{ matrix.ext }}
+            ${{ matrix.asset }}.${{ matrix.ext }}.sha256
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Combine checksums
+        run: |
+          cd artifacts
+          cat *.sha256 | tr -d '\r' > SHA256SUMS.txt
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            artifacts/*.tar.gz
+            artifacts/*.zip
+            artifacts/SHA256SUMS.txt

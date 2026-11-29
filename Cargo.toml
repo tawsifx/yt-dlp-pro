@@ -1,0 +1,28 @@
+[workspace]
+resolver = "2"
+members = [
+    "rust/app",
+    "rust/paradl-core",
+    "rust/paradl-engine",
+    "rust/paradl-watchdog",
+    "rust/ytdlp-ext-bases",
+    "rust/ytdlp-ext-catalog",
+    "rust/ytdlp-ext-media",
+    "rust/ytdlp-ext-social",
+    "rust/ytdlp-ext-streaming",
+    "rust/ytdlp-ext-tier1-asia-audio",
+    "rust/ytdlp-ext-tier1-broadcast",
+    "rust/ytdlp-ext-tier1-social2",
+    "rust/ytdlp-ext-tier1-video",
+    "rust/ytdlp-extractors",
+    "rust/ytdlp-net",
+    "rust/ytdlp-utils",
+]
+default-members = ["rust/app"]
+
+[profile.release]
+opt-level = "z"
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

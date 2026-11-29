@@ -1,0 +1,4 @@
+bin.name = "yt-dlp-rs"
+args = ["--no-config", "--list-extractors"]
+status.code = 0
+fs.sandbox = true

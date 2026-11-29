@@ -1,0 +1,4 @@
+bin.name = "yt-dlp-rs"
+args = ["--no-config", "--simulate", "not_a_url"]
+status.code = 1
+fs.sandbox = true

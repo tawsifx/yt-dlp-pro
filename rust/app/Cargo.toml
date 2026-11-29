@@ -1,0 +1,46 @@
+[package]
+name = "yt-dlp-pro"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "MIT"
+publish = false
+repository = "https://github.com/tawsifx/yt-dlp-pro"
+description = "Self-contained native Rust yt-dlp-pro CLI media downloader with embedded QuickJS-NG solver and 16-connection parallel download engine"
+keywords = ["yt-dlp-pro", "yt-dlp", "youtube-downloader", "video-downloader", "cli"]
+categories = ["command-line-utilities", "multimedia::video", "multimedia::audio"]
+
+[[bin]]
+name = "yt-dlp-pro"
+path = "src/main.rs"
+
+[dependencies]
+clap = "4"
+http = "1"
+regex = "1"
+serde_json = { version = "1", features = ["preserve_order"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+url = "2"
+ytdlp-ext-bases = { path = "../ytdlp-ext-bases" }
+ytdlp-ext-catalog = { path = "../ytdlp-ext-catalog" }
+ytdlp-ext-media = { path = "../ytdlp-ext-media" }
+ytdlp-ext-social = { path = "../ytdlp-ext-social" }
+ytdlp-ext-streaming = { path = "../ytdlp-ext-streaming" }
+ytdlp-ext-tier1-asia-audio = { path = "../ytdlp-ext-tier1-asia-audio" }
+ytdlp-ext-tier1-broadcast = { path = "../ytdlp-ext-tier1-broadcast" }
+ytdlp-ext-tier1-social2 = { path = "../ytdlp-ext-tier1-social2" }
+ytdlp-ext-tier1-video = { path = "../ytdlp-ext-tier1-video" }
+ytdlp-extractors = { path = "../ytdlp-extractors" }
+ytdlp-net = { path = "../ytdlp-net" }
+ytdlp-utils = { path = "../ytdlp-utils" }
+
+[dev-dependencies]
+tempfile = "3"
+
+[package.metadata.binstall]
+pkg-url = "https://github.com/tawsifx/yt-dlp-pro/releases/download/v{ version }/yt-dlp-pro-v{ version }-{ target }.{ archive-format }"
+bin-dir = "yt-dlp-pro-v{ version }-{ target }/{ bin }{ binary-ext }"
+pkg-fmt = "tgz"
+
+[package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
+pkg-fmt = "zip"

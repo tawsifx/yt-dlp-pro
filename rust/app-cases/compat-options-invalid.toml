@@ -1,0 +1,4 @@
+bin.name = "yt-dlp-rs"
+args = ["--no-config", "--compat-options", "help"]
+status.code = 2
+fs.sandbox = true

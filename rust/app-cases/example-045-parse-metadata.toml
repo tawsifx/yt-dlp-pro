@@ -1,0 +1,4 @@
+bin.name = "yt-dlp-rs"
+args = ["--parse-metadata", "video::(?P<formats>)", "--write-info-json"]
+status.code = 2
+fs.sandbox = true

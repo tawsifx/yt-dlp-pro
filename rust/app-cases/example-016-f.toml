@@ -1,0 +1,4 @@
+bin.name = "yt-dlp-rs"
+args = ["-f", "bv,ba", "-o", "%(title)s.f%(format_id)s.%(ext)s"]
+status.code = 2
+fs.sandbox = true

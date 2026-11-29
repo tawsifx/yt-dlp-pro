@@ -1,0 +1,14 @@
+{"name": "version", "args": ["--version"]}
+{"name": "no_config_version", "args": ["--no-config", "--version"]}
+{"name": "help", "args": ["--help"]}
+{"name": "list_extractors", "args": ["--no-config", "--list-extractors"]}
+{"name": "extractor_descriptions", "args": ["--no-config", "--extractor-descriptions"]}
+{"name": "ap_list_mso", "args": ["--no-config", "--ap-list-mso"]}
+{"name": "compat_options_youtube_dl_version", "args": ["--no-config", "--compat-options", "youtube-dl", "--version"]}
+{"name": "compat_options_invalid", "args": ["--no-config", "--compat-options", "help"]}
+{"name": "invalid_flag", "args": ["--no-such-flag"]}
+{"name": "missing_url", "args": ["--no-config"]}
+{"name": "empty_args", "args": []}
+{"name": "invalid_url", "args": ["--no-config", "--simulate", "not_a_url"]}
+{"name": "unsupported_scheme", "args": ["--no-config", "--simulate", "unsupportedscheme://example/video"]}
+{"name": "config_file_version", "args": ["--config-locations", "yt-dlp.conf"], "files": {"yt-dlp.conf": "--version\n"}}

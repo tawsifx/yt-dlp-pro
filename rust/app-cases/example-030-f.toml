@@ -1,0 +1,4 @@
+bin.name = "yt-dlp-rs"
+args = ["-f", "(bv*+ba/b)[protocol^=http][protocol!*=dash] / (bv*+ba/b)"]
+status.code = 2
+fs.sandbox = true

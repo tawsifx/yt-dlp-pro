@@ -1,0 +1,4 @@
+bin.name = "yt-dlp-rs"
+args = ["-f", "bv*+mergeall[vcodec=none]", "--audio-multistreams"]
+status.code = 2
+fs.sandbox = true

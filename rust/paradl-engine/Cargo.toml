@@ -1,0 +1,37 @@
+[package]
+name = "paradl-engine"
+description = "Download engine: planner, state, limiter, verification, probe, and transfer"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.97"
+license = "MIT"
+publish = false
+authors = ["Tawsif Rahman"]
+
+[features]
+default = []
+doh = ["dep:hickory-resolver"]
+
+[dependencies]
+paradl-core = { path = "../paradl-core" }
+paradl-watchdog = { path = "../paradl-watchdog" }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "fs", "io-util", "time", "sync", "net"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "stream", "socks"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+md-5 = "0.11"
+sha1 = "0.11"
+crc32fast = "1"
+base64 = "0.22"
+hex = "0.4"
+httpdate = "1"
+url = { version = "2", features = ["serde"] }
+futures = "0.3"
+tracing = "0.1"
+async-trait = "0.1"
+hickory-resolver = { version = "0.25", features = ["tokio", "https-ring"], optional = true }
+
+[dev-dependencies]
+tempfile = "3"
+tokio = { version = "1", features = ["test-util"] }

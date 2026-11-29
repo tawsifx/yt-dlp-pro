@@ -1,0 +1,4 @@
+bin.name = "yt-dlp-rs"
+args = ["-S", "res:720,fps"]
+status.code = 2
+fs.sandbox = true

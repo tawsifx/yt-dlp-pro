@@ -1,0 +1,4 @@
+bin.name = "yt-dlp-rs"
+args = ["-f", "wv*+wa/w"]
+status.code = 2
+fs.sandbox = true
